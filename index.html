@@ -475,6 +475,7 @@ function hookBunny(fr){
 }
 function openPlayer(t){
  lastFocus=document.activeElement;list=filmsOf(t);idx=list.indexOf(t);
+ try{RB.contentWindow.postMessage(JSON.stringify({method:'pause'}),'https://player.vimeo.com');}catch(_){}
  load();document.body.classList.add('screening');PL.setAttribute('aria-hidden','false');
  requestAnimationFrame(()=>PL.classList.add('on'));
  setTimeout(()=>PL.focus({preventScroll:true}),50);
