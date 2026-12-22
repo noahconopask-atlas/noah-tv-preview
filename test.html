@@ -467,7 +467,7 @@ function load(){
 function hookBunny(fr){
  const p=new playerjs.Player(fr);bp=p;
  p.on('ready',()=>{if(bp!==p)return;heard=true;clearT();
-  p.on('timeupdate',v=>{if(bp===p&&v)setTime(+v.seconds,+v.duration);});
+  p.on('timeupdate',v=>{if(bp!==p||!v)return;setTime(+v.seconds,+v.duration);if(!drag&&+v.duration>0&&+v.seconds>=+v.duration-0.25)closePlayer();});
   p.on('play',()=>{if(bp===p)setPaused(false);});
   p.on('pause',()=>{if(bp===p)setPaused(true);});
   p.on('ended',()=>{if(bp===p)closePlayer();});
